@@ -1,7 +1,7 @@
 namespace desktop_update;
 
 import std;
-import .internal.core;
+import .internal.desktop_update_core;
 
 struct UpdateVerdict {
     ok:          bool = false,
@@ -28,7 +28,7 @@ fn verify_update(current_ver: i64, target_ver: i64, sig_valid: bool, app_chan: i
     if target_ver <= current_ver {
         return UpdateVerdict { ok: false, rc: 2, .. };
     }
-    if !core::channel_allowed(app_chan, pkg_chan) {
+    if !desktop_update_core::channel_allowed(app_chan, pkg_chan) {
         return UpdateVerdict { ok: false, rc: 3, .. };
     }
     return UpdateVerdict { ok: true, rc: 0, can_install: true, target_ver: target_ver };
