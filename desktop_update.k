@@ -10,7 +10,7 @@ struct UpdateVerdict {
     target_ver:  i64  = 0,
 }
 
-fn update_diagnostic(rc: i64) -> const u8[:] {
+inline fn update_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_update_signature"; }
     if rc == 2 { return "update_downgrade_rejected"; }
@@ -18,7 +18,7 @@ fn update_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn verify_update(current_ver: i64, target_ver: i64, sig_valid: bool, app_chan: i64, pkg_chan: i64) -> UpdateVerdict {
+inline fn verify_update(current_ver: i64, target_ver: i64, sig_valid: bool, app_chan: i64, pkg_chan: i64) -> UpdateVerdict {
     if !sig_valid {
         return UpdateVerdict { ok: false, rc: 1, .. };
     }
